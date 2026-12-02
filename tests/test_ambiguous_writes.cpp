@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-tle92466ed authors
 /**
  * @file test_ambiguous_writes.cpp
  * @brief A write whose reply failed may have taken effect. Every copy the driver decides on without

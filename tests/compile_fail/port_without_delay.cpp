@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-tle92466ed authors
 /**
  * @file port_without_delay.cpp
  * @brief Must NOT compile: the chip's reset and conversion waits need the port's DelayUs().

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-tle92466ed authors
 /**
  * @file test_state_safety.cpp
  * @brief The driver's copy of the chip's state never overrides what the chip did: channels a

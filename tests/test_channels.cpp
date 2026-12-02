@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-tle92466ed authors
 /**
  * @file test_channels.cpp
  * @brief Channel enables, setpoints, dither, the OFF-state overcurrent check and the DRV pins.

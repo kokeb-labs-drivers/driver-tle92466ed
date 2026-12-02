@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-tle92466ed authors
 /**
  * @file test_diagnostics.cpp
  * @brief Status, faults and their latch, clearing, feedback, supplies, pins, self-test, chip ID

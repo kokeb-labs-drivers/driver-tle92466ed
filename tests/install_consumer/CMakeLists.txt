@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 The driver-tle92466ed authors
 # A project outside the source tree that uses only the installed package:
 # find_package(tle92466ed) and tle92466ed::tle92466ed. Run by tests/check_install.cmake.
 cmake_minimum_required(VERSION 3.16)

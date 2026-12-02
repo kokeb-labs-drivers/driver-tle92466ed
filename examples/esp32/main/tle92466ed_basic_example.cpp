@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-tle92466ed authors
 /**
  * @file tle92466ed_basic_example.cpp
  * @brief Start the TLE92466ED from the menuconfig values, drive a valve on LOAD0 at 300 mA, and log

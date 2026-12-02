@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-tle92466ed authors
 /**
  * @file fuzz_tle92466ed.cpp
  * @brief Fuzz target: the driver over a bus whose behaviour the fuzzer controls.

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-tle92466ed authors
 /**
  * @file esp32_tle92466ed_port.hpp
  * @brief ESP-IDF port for the TLE92466ED driver: spi_master for the bus, GPIO for RESN, EN, DRV0,
