@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-tle92466ed authors
 /**
  * @file test_version.cpp
  * @brief The version getters follow the generated tle92466ed_version.h, so they cannot drift from

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 The driver-tle92466ed authors
 """Stand-alone check: the repository documents only itself and names its own authors (Python 3.9+, standard
 library only).
 

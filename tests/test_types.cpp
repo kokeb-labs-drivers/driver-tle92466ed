@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-tle92466ed authors
 /**
  * @file test_types.cpp
  * @brief Validate() against every documented range, and the conversions, at run time (the

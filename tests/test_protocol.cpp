@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-tle92466ed authors
 /**
  * @file test_protocol.cpp
  * @brief The SPI protocol of section 5.2 and the hardware lessons of the handbook: frame layout,

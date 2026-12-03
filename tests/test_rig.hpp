@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-tle92466ed authors
 /**
  * @file test_rig.hpp
  * @brief A port, a driver and a configuration with two loaded current-control channels: what most

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-tle92466ed authors
 /**
  * @file host_tle92466ed_port.hpp
  * @brief The host port: the driver's bus hooks over a simulated TLE92466ED, so the example runs on
