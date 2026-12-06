@@ -19,6 +19,7 @@
     "StartOvercurrentCheck",
     "SetDrivePin",
     "ReloadWatchdog",
+    "SetSpiWatchdog",
     "ReadStatus",
     "ReadFaults",
     "ClearFaults",
