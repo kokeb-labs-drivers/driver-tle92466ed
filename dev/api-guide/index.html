@@ -1204,7 +1204,7 @@ watchdog, errors and shut-down. Section numbers refer to the datasheet, Rev. 1.2
 </tr>
 <tr>
 <td>Watchdog</td>
-<td><code>ReloadWatchdog()</code></td>
+<td><code>ReloadWatchdog()</code>, <code>SetSpiWatchdog()</code></td>
 </tr>
 <tr>
 <td>Identification</td>
@@ -1418,6 +1418,11 @@ SPI_WD_ERR, ends Mission Mode and switches every channel off (section 5.2.2). <c
 once. <code>ReloadWatchdog()</code> writes it again; call it faster than the timeout. WD_TIME is 11 bits: at most 2047 counts,
 1.198 s. After an expiry, a reload clears SPI_WD_ERR, <code>ClearFaults()</code> the latched flag, and <code>EnterMissionMode()</code>
 works again.</p>
+<p><code>SetSpiWatchdog(enable, reload)</code> turns the watchdog on or off and sets the timeout without an <code>ApplyConfig()</code>: it
+writes WD_RELOAD and GLOBAL_CONFIG only, in Config Mode (Mission Mode returns <code>WrongState</code>). Turning it on writes
+WD_RELOAD first and then SPI_WD_EN, read back; turning it off writes SPI_WD_EN first. <code>reload</code> is checked as in
+<code>Validate()</code>: 1 to 2047, and at least 9 when <code>enable</code> is set (<code>WatchdogReloadCode()</code> converts a time). The driver then
+holds the values, so <code>ReloadWatchdog()</code> writes the new count. Before the start it only stores them.</p>
 <h2 id="handle-errors">Handle errors<a class="headerlink" href="#handle-errors" title="Permanent link">&para;</a></h2>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="nf">Describe</span><span class="p">(</span><span class="n">tle92466ed</span><span class="o">::</span><span class="n">Error</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>

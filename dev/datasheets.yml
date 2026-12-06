@@ -182,7 +182,7 @@ topics:
     doc: ds
     section: 5.2.2 TDS_SPI watchdog; Equation 33
     page: 50
-    driver: "`Config::spi_watchdog`, `watchdog_reload`, `ReloadWatchdog()`, `WatchdogReloadCode()`"
+    driver: "`Config::spi_watchdog`, `watchdog_reload`, `ReloadWatchdog()`, `SetSpiWatchdog()`, `WatchdogReloadCode()`"
     docs: [api-guide, configuration, limitations]
   - topic: Central registers, reset values and bit types
     doc: ds
