@@ -8,6 +8,9 @@ version bump (a minor bump before 1.0).
 
 ### Added
 
+- `SetSpiWatchdog(enable, reload)` turns the SPI watchdog on or off and sets its timeout in Config Mode without a
+  full `ApplyConfig()` (section 5.2.2): WD_RELOAD first when enabling, SPI_WD_EN read back, nothing else written;
+  Mission Mode returns `WrongState`.
 - Declares its hardware level in `driver.yml` (`hardware.level: H0`, host model only) and in the README badge; nothing
   in this driver is verified on a chip.
 

@@ -750,6 +750,23 @@ public:
    */
   Result<void> ReloadWatchdog() noexcept;
 
+  /**
+   * @brief Turn the SPI watchdog on or off and set its timeout without `ApplyConfig()`: nothing
+   * else in the configuration is written. Config Mode only (GLOBAL_CONFIG is writable only there,
+   * section 5.3.2.4). Turning it on writes WD_RELOAD first and then SPI_WD_EN, read back, so the
+   * reset value of 1 never runs (section 5.2.2); turning it off writes SPI_WD_EN first. On
+   * success `Config::spi_watchdog` and `Config::watchdog_reload` hold the new values and
+   * `ReloadWatchdog()` writes them. Before `EnsureInitialized()` it only stores them. After a
+   * failed write both registers are in doubt: `EnterMissionMode()` returns `WrongState` until
+   * `ApplyConfig()` succeeds.
+   * @param enable `true` to turn the watchdog on.
+   * @param reload WD_TIME, 1 to `kMaxWatchdogReload` counts of 2^14 / f_SYS; at least
+   *        `kMinWatchdogReload` when `enable` is set. See `WatchdogReloadCode()`.
+   * @return `Ok`, `InvalidArgument` (`reload` out of range), `WrongState` (Mission Mode),
+   *         `WriteMismatch`, `Bus` or a reply error.
+   */
+  Result<void> SetSpiWatchdog(bool enable, uint16_t reload) noexcept;
+
   /// @}
   /// @name Diagnostics
   /// @{

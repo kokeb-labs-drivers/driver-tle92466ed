@@ -117,6 +117,8 @@ TEST_CASE("Every transfer of every channel operation can fail and is reported as
         .error;
   });
   Sweep("ReloadWatchdog", Nothing, [](Drv& d) { return d.ReloadWatchdog().error; });
+  Sweep("SetSpiWatchdog on", Nothing, [](Drv& d) { return d.SetSpiWatchdog(true, 100U).error; });
+  Sweep("SetSpiWatchdog off", Nothing, [](Drv& d) { return d.SetSpiWatchdog(false, 50U).error; });
 }
 
 TEST_CASE("Every transfer of every diagnosis can fail and is reported as Bus") {

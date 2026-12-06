@@ -37,7 +37,7 @@ watchdog, errors and shut-down. Section numbers refer to the datasheet, Rev. 1.2
 | Channels | `SetCurrent()`, `GetCurrentSetpoint()`, `EnableChannel()`, `DisableChannel()`, `SetEnabledChannels()`, `GetEnabledChannels()`, `SetDither()`, `StartOvercurrentCheck()`, `SetDrivePin()` |
 | Feedback | `ReadChannelFeedback()`, `ReadSupply()` |
 | Diagnosis | `ReadStatus()`, `ReadFaults()`, `ClearFaults()`, `ClearChannelFaults()`, `GetLatchedFaults()`, `ClearLatchedFaults()`, `GetStartupFaults()`, `ReadFaultPin()`, `ReadPinStatus()`, `RunBist()` |
-| Watchdog | `ReloadWatchdog()` |
+| Watchdog | `ReloadWatchdog()`, `SetSpiWatchdog()` |
 | Identification | `GetIcVersion()`, `ReadChipId()`, `tle92466ed::GetDriverVersion()` |
 | Raw access | `ReadRegister()`, `GetLastReply()`, `GetLastCriticalFault()`, `GetBusDiagnostics()`, `IsResetWatchArmed()` |
 
@@ -161,6 +161,12 @@ SPI_WD_ERR, ends Mission Mode and switches every channel off (section 5.2.2). `E
 once. `ReloadWatchdog()` writes it again; call it faster than the timeout. WD_TIME is 11 bits: at most 2047 counts,
 1.198 s. After an expiry, a reload clears SPI_WD_ERR, `ClearFaults()` the latched flag, and `EnterMissionMode()`
 works again.
+
+`SetSpiWatchdog(enable, reload)` turns the watchdog on or off and sets the timeout without an `ApplyConfig()`: it
+writes WD_RELOAD and GLOBAL_CONFIG only, in Config Mode (Mission Mode returns `WrongState`). Turning it on writes
+WD_RELOAD first and then SPI_WD_EN, read back; turning it off writes SPI_WD_EN first. `reload` is checked as in
+`Validate()`: 1 to 2047, and at least 9 when `enable` is set (`WatchdogReloadCode()` converts a time). The driver then
+holds the values, so `ReloadWatchdog()` writes the new count. Before the start it only stores them.
 
 ## Handle errors
 

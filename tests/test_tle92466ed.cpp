@@ -361,6 +361,60 @@ TEST_CASE("The SPI watchdog: reloads keep Mission Mode, a missed reload ends it 
   CHECK(r.drv.EnterMissionMode().ok());
 }
 
+TEST_CASE(
+    "SetSpiWatchdog turns the watchdog on and off in Config Mode and writes nothing else (5.2.2)") {
+  Rig<FullPort> r;
+  REQUIRE(r.Start());
+  const auto& m = r.port.state.chip;
+  const uint32_t code = tle92466ed::WatchdogReloadCode(10U, tle92466ed::kInternalClockHz).value;
+  REQUIRE(r.drv.SetSpiWatchdog(true, static_cast<uint16_t>(code)).ok());
+  CHECK_EQ(m.Peek(chip::kWdReload), code);
+  CHECK_EQ(m.Peek(chip::kGlobalConfig), chip::kGlobalConfigReset | chip::kSpiWdEn);
+  CHECK_EQ(m.Peek(chip::kFaultMask0), 0xC003U); // untouched
+  // The driver holds the new values: the watchdog runs out, and a reload writes the new count.
+  REQUIRE(r.drv.ReloadWatchdog().ok());
+  r.port.DelayUs(20000);
+  const auto st = r.drv.ReadStatus();
+  CHECK(st.ok() && st.value.spi_watchdog_error);
+  REQUIRE(r.drv.SetSpiWatchdog(false, 1U).ok());
+  CHECK_EQ(m.Peek(chip::kGlobalConfig), chip::kGlobalConfigReset);
+  CHECK_EQ(m.Peek(chip::kWdReload), 1U);
+}
+
+TEST_CASE("SetSpiWatchdog refuses a timeout out of range, Mission Mode and a start not made") {
+  Rig<FullPort> r;
+  REQUIRE(r.Start());
+  CHECK_EQ(r.drv.SetSpiWatchdog(true, 0U).error, Error::InvalidArgument);
+  CHECK_EQ(r.drv.SetSpiWatchdog(true, tle92466ed::kMinWatchdogReload - 1U).error,
+           Error::InvalidArgument);
+  CHECK_EQ(r.drv.SetSpiWatchdog(false, tle92466ed::kMaxWatchdogReload + 1U).error,
+           Error::InvalidArgument);
+  CHECK_EQ(r.port.state.chip.Peek(chip::kGlobalConfig), chip::kGlobalConfigReset);
+  REQUIRE(r.drv.EnterMissionMode().ok());
+  const int before = r.port.state.transfers;
+  CHECK_EQ(r.drv.SetSpiWatchdog(true, 100U).error, Error::WrongState);
+  CHECK_EQ(r.port.state.transfers, before); // nothing was sent
+
+  // Before the start it only stores the values; the start then applies them.
+  Rig<FullPort> s;
+  REQUIRE(s.drv.SetSpiWatchdog(true, 100U).ok());
+  REQUIRE(s.Start());
+  CHECK_EQ(s.port.state.chip.Peek(chip::kWdReload), 100U);
+  CHECK_EQ(s.port.state.chip.Peek(chip::kGlobalConfig), chip::kGlobalConfigReset | chip::kSpiWdEn);
+}
+
+TEST_CASE("SetSpiWatchdog: a failed write leaves Mission Mode refused until ApplyConfig succeeds") {
+  Rig<FullPort> r;
+  REQUIRE(r.Start());
+  r.port.state.fail_transfer =
+      r.port.state.transfers +
+      2; // a transfer after the WD_RELOAD write; test_bus_faults.cpp fails each one in turn
+  CHECK_EQ(r.drv.SetSpiWatchdog(true, 100U).error, Error::Bus);
+  CHECK_EQ(r.drv.EnterMissionMode().error, Error::WrongState);
+  REQUIRE(r.drv.ApplyConfig(tle92466ed_test::TwoChannels()).ok());
+  CHECK(r.drv.EnterMissionMode().ok());
+}
+
 // -------------------------------------------------------------------------------------------------
 // Configuration
 // -------------------------------------------------------------------------------------------------
