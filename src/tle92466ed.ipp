@@ -753,6 +753,47 @@ Result<void> TLE92466ED<Port>::ReloadWatchdog() noexcept {
   return write(reg::kWdReload, reg::WdTime::Insert(0_u16, config_.watchdog_reload));
 }
 
+template <SpiPort Port>
+Result<void> TLE92466ED<Port>::SetSpiWatchdog(bool enable, uint16_t reload) noexcept {
+  using detail::operator""_u16;
+  Config next = config_;
+  next.spi_watchdog = enable;
+  next.watchdog_reload = reload;
+  if (Validate(next) != Error::Ok) {
+    return Result<void>::Failure(Error::InvalidArgument);
+  }
+  if (!initialized_) {
+    config_ = next; // applied by the first EnsureInitialized()
+    return Result<void>::Success();
+  }
+  if (maybeMission()) {
+    return Result<void>::Failure(Error::WrongState); // GLOBAL_CONFIG only in Config Mode (5.3.2.4)
+  }
+  const bool was_unknown = global_unknown_; // an earlier failed ApplyConfig() stays in doubt
+  global_unknown_ = true; // until both registers are through, either may hold the old value
+  const auto wd_time = reg::WdTime::Insert(0_u16, reload);
+  const auto global = detail::GlobalConfigValue(next);
+  if (enable) {
+    // WD_RELOAD first: SPI_WD_EN with the reset value 1 would expire within one count (5.2.2).
+    if (auto r = write(reg::kWdReload, wd_time); !r) {
+      return r;
+    }
+  }
+  if (auto r =
+          writeVerified(reg::kGlobalConfig, global, reg::kGlobalConfigWritable, Verify::ReadBack);
+      !r) {
+    return r;
+  }
+  if (!enable) {
+    if (auto r = write(reg::kWdReload, wd_time); !r) {
+      return r;
+    }
+  }
+  config_ = next;
+  global_unknown_ = was_unknown;
+  return Result<void>::Success();
+}
+
 // -------------------------------------------------------------------------------------------------
 // Diagnostics
 // -------------------------------------------------------------------------------------------------

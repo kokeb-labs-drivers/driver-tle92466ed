@@ -104,7 +104,9 @@ LOAD0 with its freewheeling diode, using the ESP32 example or your own port. Rec
    `EnterMissionMode()` works.
 10. **SPI watchdog.** With `spi_watchdog` and a 50 ms timeout, stop calling `ReloadWatchdog()`: every channel turns
     off within 50 ms, `ReadStatus()` shows `spi_watchdog_error`, and a reload plus `ClearFaults()` lets
-    `EnterMissionMode()` work again.
+    `EnterMissionMode()` work again. Repeat from a start without `spi_watchdog`: in Config Mode,
+    `SetSpiWatchdog(true, 85)` (about 50 ms) writes WD_RELOAD and then SPI_WD_EN (check both on the bus), and the
+    watchdog then behaves as above; `SetSpiWatchdog(false, 1)` stops it. Not verified on hardware.
 11. **Diagnosis.** Open the load of CH0 while it regulates 300 mA with `ol_fixed` = 6: OLSG sets and the channel
     turns off; with the setpoint kept and EN_CH off, the OFF-state diagnosis reports OL. Short LOAD0 to ground:
     it reports SG. Short LOAD0 to VBAT and run `StartOvercurrentCheck(Ch0)` with `on_time_mant` = 100: OC sets.

@@ -109,7 +109,7 @@ capabilities:
   - {id: states, title: Operation states and watchdogs, icon: shield, status: supported, ref: states,
      docs: api-guide.md,
      what: "Config and Mission Mode, the SPI and clock watchdogs, CRC-checked frames and the built-in self-test",
-     api: [EnterMissionMode, EnterConfigMode, ReloadWatchdog, RunBist],
+     api: [EnterMissionMode, EnterConfigMode, ReloadWatchdog, SetSpiWatchdog, RunBist],
      registers: [CH_CTRL, GLOBAL_CONFIG, WD_RELOAD, SFF_BIST, FB_STAT]}
   - {id: test-modes, title: Monitor test modes, icon: settings, status: not-covered, ref: global_config,
      docs: limitations.md,
