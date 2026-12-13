@@ -16,6 +16,8 @@ version bump (a minor bump before 1.0).
 
 ### Changed
 
+- **plan-driver skill: the driver stands on its own.** The plan no longer surveys kb-core or proposes
+  concepts to it; section 5 lists what the driver asks of its own port and board instead.
 - The repository moved to kokeb-labs-drivers; URLs follow.
 - Hardware page: the pinout, the block diagram and the application circuit are now figures drawn from
   `docs/hardware.yml`, which also generates the pin table (replacing the hand-written one) and the parts table.
