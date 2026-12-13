@@ -2,7 +2,7 @@
  * @file tle92466ed_registers.hpp
  * @brief TLE92466ED register map: addresses, bit fields, reset values and the frame CRC
  * (datasheet section 5.3).
- * @copyright Copyright (c) 2026 The driver-tle92466ed authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Registers hold 16 bits; the feedback and status registers at offset 0x200 and above answer with

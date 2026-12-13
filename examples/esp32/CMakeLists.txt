@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 The driver-tle92466ed authors
+# Copyright (c) 2026 Kokeb Labs
 # =============================================================================
 # TLE92466ED driver: ESP-IDF examples (ESP32-C6)
 # =============================================================================

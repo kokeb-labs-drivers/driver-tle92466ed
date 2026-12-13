@@ -1,7 +1,7 @@
 /**
  * @file tle92466ed.ipp
  * @brief TLE92466ED driver implementation, included by `tle92466ed.hpp`.
- * @copyright Copyright (c) 2026 The driver-tle92466ed authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * Section numbers refer to the TLE92466ED datasheet, Rev. 1.2.
  */

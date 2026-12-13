@@ -2,7 +2,7 @@
  * @file tle92466ed_detail.hpp
  * @brief Compile-time helpers of the TLE92466ED driver: typed integer literals, exact hook
  * matching, typed register fields and enumeration checks.
- * @copyright Copyright (c) 2026 The driver-tle92466ed authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Everything here is `constexpr` or used only in unevaluated operands, so it adds no code to the

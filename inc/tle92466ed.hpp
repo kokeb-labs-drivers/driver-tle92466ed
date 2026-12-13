@@ -1,7 +1,7 @@
 /**
  * @file tle92466ed.hpp
  * @brief TLE92466ED driver: the one header to include.
- * @copyright Copyright (c) 2026 The driver-tle92466ed authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * `tle92466ed::TLE92466ED<Port>` drives one Infineon TLE92466ED six-channel low-side solenoid
