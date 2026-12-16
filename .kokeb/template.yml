@@ -12,7 +12,7 @@ description: "C++20 driver for the Infineon TLE92466ED six-channel low-side sole
 include_root: null
 org: "kokeb-labs-drivers"
 repo: "driver-tle92466ed"
-author: "The driver-tle92466ed authors"
+author: "Kokeb Labs"
 license: "MIT"
 datasheet: "https://www.infineon.com/assets/row/public/documents/10/49/infineon-tle92466ed-datasheet-en.pdf"
 platforms: [host, esp32]

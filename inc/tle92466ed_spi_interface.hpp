@@ -3,7 +3,7 @@
  * @file tle92466ed_spi_interface.hpp
  * @brief The SPI port of the TLE92466ED driver: the CRTP base, its pin enums, the `SpiPort`
  * concept, the bus requirements, and the frame codec and pipeline of section 5.2.
- * @copyright Copyright (c) 2026 The driver-tle92466ed authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * The driver never calls an SDK. It calls hooks on a class you derive from

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-tle92466ed authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file test_bus_faults.cpp
  * @brief Every public operation reports a failed bus transfer as Error::Bus, whichever transfer

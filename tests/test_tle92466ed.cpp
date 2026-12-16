@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-tle92466ed authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file test_tle92466ed.cpp
  * @brief Start-up, lifecycle, operation states and configuration against the chip model.

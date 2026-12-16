@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-tle92466ed authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file gpio_read_by_value.cpp
  * @brief Must NOT compile: a GpioRead hook that takes the level by value could never report it, so

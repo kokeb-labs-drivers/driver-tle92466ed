@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-tle92466ed authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file main.cpp
  * @brief The TLE92466ED driver on your PC: start a simulated chip, drive one valve channel at

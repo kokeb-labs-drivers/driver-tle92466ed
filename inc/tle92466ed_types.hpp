@@ -2,7 +2,7 @@
  * @file tle92466ed_types.hpp
  * @brief Public types of the TLE92466ED driver: errors, `Result<T>`, configuration, decoded
  * status and feedback, and the unit conversions.
- * @copyright Copyright (c) 2026 The driver-tle92466ed authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Everything here is plain data with no platform dependency, so handlers, tests and tools can

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-tle92466ed authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file mock_tle92466ed.hpp
  * @brief A protocol and register model of the TLE92466ED for the host tests, plus the mock ports in
