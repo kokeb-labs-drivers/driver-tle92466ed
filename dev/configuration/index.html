@@ -1397,8 +1397,8 @@ is set outside current control (4.9.2.1), or the slave of an enabled pair is dec
 <code>CheckedConfig{config}</code> does the same at build time: an invalid configuration does not compile.</p>
 <h2 id="kconfig">Kconfig<a class="headerlink" href="#kconfig" title="Permanent link">&para;</a></h2>
 <p>Under ESP-IDF, <code>idf.py menuconfig</code> shows <strong>TLE92466ED solenoid driver</strong> when the driver is a component of the
-project (<a href="../installation/">Installation</a>); the menu is <a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/a303e95b696a616bd9c6b64a3e35d9420f4dab2d/_config/Kconfig"><code>_config/Kconfig</code></a>. The options reach
-the code only through <a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/a303e95b696a616bd9c6b64a3e35d9420f4dab2d/inc/tle92466ed_kconfig.hpp"><code>inc/tle92466ed_kconfig.hpp</code></a>, never through a driver
+project (<a href="../installation/">Installation</a>); the menu is <a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/9d7028be29dd1cec3911fde1132e7d9b6e91cce9/_config/Kconfig"><code>_config/Kconfig</code></a>. The options reach
+the code only through <a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/9d7028be29dd1cec3911fde1132e7d9b6e91cce9/inc/tle92466ed_kconfig.hpp"><code>inc/tle92466ed_kconfig.hpp</code></a>, never through a driver
 signature. Channels are not Kconfig options: declare them in code.</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">tle92466ed</span><span class="o">::</span><span class="n">Error</span><span class="w"> </span><span class="nf">StartFromMenuconfig</span><span class="p">(</span><span class="n">MyPort</span><span class="o">&amp;</span><span class="w"> </span><span class="n">port</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="n">tle92466ed</span><span class="o">::</span><span class="n">Config</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tle92466ed</span><span class="o">::</span><span class="n">KconfigDefaults</span><span class="p">();</span><span class="w"> </span><span class="c1">// VIO, CRC, watchdog, clock from menuconfig</span>
@@ -1541,7 +1541,7 @@ signature. Channels are not Kconfig options: declare them in code.</p>
     
   </nav>
   
-    <div class="md-copyright__highlight">Copyright (c) 2026 The driver-tle92466ed authors</div>
+    <div class="md-copyright__highlight">Copyright (c) 2026 Kokeb Labs</div>
   
 </div>
       
