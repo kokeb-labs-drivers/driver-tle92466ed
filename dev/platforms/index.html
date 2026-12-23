@@ -1030,15 +1030,15 @@ optional pieces around it, and only <code>examples/&lt;platform&gt;/</code> hold
 <tbody>
 <tr>
 <td>Host (Linux, macOS, Windows)</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/9d7028be29dd1cec3911fde1132e7d9b6e91cce9/examples/host/host_tle92466ed_port.hpp"><code>examples/host/host_tle92466ed_port.hpp</code></a> (simulated chip)</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/9d7028be29dd1cec3911fde1132e7d9b6e91cce9/examples/host/README.md"><code>examples/host/</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/9cdcfeb56a889fd8627532911d498c14a9d41d3c/examples/host/host_tle92466ed_port.hpp"><code>examples/host/host_tle92466ed_port.hpp</code></a> (simulated chip)</td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/9cdcfeb56a889fd8627532911d498c14a9d41d3c/examples/host/README.md"><code>examples/host/</code></a></td>
 <td>Plain CMake</td>
 <td>yes, run as a test</td>
 </tr>
 <tr>
 <td>ESP32 (ESP-IDF)</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/9d7028be29dd1cec3911fde1132e7d9b6e91cce9/examples/esp32/main/esp32_tle92466ed_port.hpp"><code>examples/esp32/main/esp32_tle92466ed_port.hpp</code></a></td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/9d7028be29dd1cec3911fde1132e7d9b6e91cce9/examples/esp32/README.md"><code>examples/esp32/</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/9cdcfeb56a889fd8627532911d498c14a9d41d3c/examples/esp32/main/esp32_tle92466ed_port.hpp"><code>examples/esp32/main/esp32_tle92466ed_port.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/9cdcfeb56a889fd8627532911d498c14a9d41d3c/examples/esp32/README.md"><code>examples/esp32/</code></a></td>
 <td>Root <code>CMakeLists.txt</code> under <code>ESP_PLATFORM</code> (component)</td>
 <td>yes</td>
 </tr>
@@ -1057,7 +1057,7 @@ repository as a component (a repository scaffolded without the ESP32 platform ad
 template when it needs it). Zephyr modules, Arduino library manifests and PlatformIO manifests are added only when a
 product needs them, and an example is added only together with a CI job that builds it.</p>
 <h2 id="add-a-platform">Add a platform<a class="headerlink" href="#add-a-platform" title="Permanent link">&para;</a></h2>
-<p>The <a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/9d7028be29dd1cec3911fde1132e7d9b6e91cce9/.claude/skills/add-port/SKILL.md"><code>add-port</code> skill</a> has
+<p>The <a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/9cdcfeb56a889fd8627532911d498c14a9d41d3c/.claude/skills/add-port/SKILL.md"><code>add-port</code> skill</a> has
 the details per MCU. In short:</p>
 <ol>
 <li>Create <code>examples/&lt;platform&gt;/</code> with the port (<code>&lt;platform&gt;_tle92466ed_port.hpp</code>), a small example program and a
