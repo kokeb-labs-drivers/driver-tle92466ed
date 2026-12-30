@@ -76,7 +76,7 @@
 
 
     
-  <link rel="stylesheet" href="../assets/kokeb/kokeb.css">
+  <link rel="stylesheet" href="../assets/kokeb/kokeb.css"><link rel="stylesheet" href="../assets/kokeb/kb-learn.css">
 
     
       
@@ -1069,7 +1069,7 @@ reply is checked before it is used.</p>
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
 <p>Top to bottom, each arrow is a call. Your application calls one object, whose public calls are listed from the umbrella header in inc/. The core turns each call into register reads and writes and hands them to the port contract (the CRTP base in inc/*_interface.hpp), which forwards them, at compile time, to the hooks of the port class you write; your port moves the bytes on the bus. The notes on the right say which layers stay the same on every MCU and which one you write. A library without a port contract has only the first two layers.</p>
-<p>Drawn from: <a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/9cdcfeb56a889fd8627532911d498c14a9d41d3c/inc/tle92466ed.hpp"><code>inc/tle92466ed.hpp</code></a> <code>public calls</code>; <a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/9cdcfeb56a889fd8627532911d498c14a9d41d3c/inc/tle92466ed_spi_interface.hpp"><code>inc/tle92466ed_spi_interface.hpp</code></a> <code>SpiInterface</code>; figure module <a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/9cdcfeb56a889fd8627532911d498c14a9d41d3c/docs/diagrams/figures/driver-layers.py"><code>docs/diagrams/figures/driver-layers.py</code></a>.</p>
+<p>Drawn from: <a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/5b4dc7c974cae1330f2605ea4f8e61c961356877/inc/tle92466ed.hpp"><code>inc/tle92466ed.hpp</code></a> <code>public calls</code>; <a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/5b4dc7c974cae1330f2605ea4f8e61c961356877/inc/tle92466ed_spi_interface.hpp"><code>inc/tle92466ed_spi_interface.hpp</code></a> <code>SpiInterface</code>; figure module <a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/5b4dc7c974cae1330f2605ea4f8e61c961356877/docs/diagrams/figures/driver-layers.py"><code>docs/diagrams/figures/driver-layers.py</code></a>.</p>
 </details>
 <h2 id="layers">Layers<a class="headerlink" href="#layers" title="Permanent link">&para;</a></h2>
 <table>
@@ -1083,17 +1083,17 @@ reply is checked before it is used.</p>
 <tbody>
 <tr>
 <td>Core</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/9cdcfeb56a889fd8627532911d498c14a9d41d3c/inc/tle92466ed.hpp"><code>inc/tle92466ed.hpp</code></a>, <a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/9cdcfeb56a889fd8627532911d498c14a9d41d3c/src/tle92466ed.ipp"><code>src/tle92466ed.ipp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/5b4dc7c974cae1330f2605ea4f8e61c961356877/inc/tle92466ed.hpp"><code>inc/tle92466ed.hpp</code></a>, <a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/5b4dc7c974cae1330f2605ea4f8e61c961356877/src/tle92466ed.ipp"><code>src/tle92466ed.ipp</code></a></td>
 <td>Start-up, operation states, channels, feedback, diagnosis, the driver's copies and latch</td>
 </tr>
 <tr>
 <td>Types and registers</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/9cdcfeb56a889fd8627532911d498c14a9d41d3c/inc/tle92466ed_types.hpp"><code>inc/tle92466ed_types.hpp</code></a>, <a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/9cdcfeb56a889fd8627532911d498c14a9d41d3c/inc/tle92466ed_registers.hpp"><code>inc/tle92466ed_registers.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/5b4dc7c974cae1330f2605ea4f8e61c961356877/inc/tle92466ed_types.hpp"><code>inc/tle92466ed_types.hpp</code></a>, <a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/5b4dc7c974cae1330f2605ea4f8e61c961356877/inc/tle92466ed_registers.hpp"><code>inc/tle92466ed_registers.hpp</code></a></td>
 <td><code>Error</code>, <code>Result&lt;T&gt;</code>, <code>Config</code> and <code>Validate()</code>, decoded values, conversions; the register map and CRC</td>
 </tr>
 <tr>
 <td>Port contract</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/9cdcfeb56a889fd8627532911d498c14a9d41d3c/inc/tle92466ed_spi_interface.hpp"><code>inc/tle92466ed_spi_interface.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/5b4dc7c974cae1330f2605ea4f8e61c961356877/inc/tle92466ed_spi_interface.hpp"><code>inc/tle92466ed_spi_interface.hpp</code></a></td>
 <td>The CRTP base, <code>CtrlPin</code> and <code>GpioSignal</code>, the <code>SpiPort</code> concept, the bus requirements, the frame codec and the pipeline (<code>detail::Transport</code>)</td>
 </tr>
 <tr>
@@ -1103,7 +1103,7 @@ reply is checked before it is used.</p>
 </tr>
 <tr>
 <td>Kconfig layer</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/9cdcfeb56a889fd8627532911d498c14a9d41d3c/inc/tle92466ed_kconfig.hpp"><code>inc/tle92466ed_kconfig.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/5b4dc7c974cae1330f2605ea4f8e61c961356877/inc/tle92466ed_kconfig.hpp"><code>inc/tle92466ed_kconfig.hpp</code></a></td>
 <td>Optional: a <code>Config</code> from ESP-IDF menuconfig</td>
 </tr>
 </tbody>
@@ -1119,6 +1119,32 @@ reply is checked before it is used.</p>
 <p>Participants, left to right: Your code, TLE92466ED<Port>, detail::Transport and Your port. The steps run from top to bottom. Your code sends SetCurrent(Ch0, 400000) to TLE92466ED<Port>. A note over TLE92466ED<Port> says: range check, TARGET = 6553. TLE92466ED<Port> sends Access(write SETPOINT of CH0) to detail::Transport. detail::Transport sends Transfer(write frame) to Your port. Your port returns reply to the previous anchor to detail::Transport. A note over detail::Transport says: anchor check: CRC, width, ICVID or FB_STAT. detail::Transport sends Transfer(anchor read of FB_STAT) to Your port. Your port returns reply to the write to detail::Transport. A note over detail::Transport says: CRC, 16-bit, status 0, R/W echo 1. detail::Transport returns Ok to TLE92466ED<Port>. A note over TLE92466ED<Port> says: copy updated after the chip took it. TLE92466ED<Port> returns Result<uint32_t>{399976, Ok} to Your code.</p>
 <p>Drawn from: <a href="../model/one-call-through-the-layers.seq.yml"><code>docs/model/one-call-through-the-layers.seq.yml</code></a>.</p>
 </details>
+<details class="kb-figure-steps">
+<summary>Step through this figure</summary>
+<div class="kb-walk">
+<ol class="kb-stack" id="kb-seq-one-call-through-the-layers-1" aria-label="Participants of the figure">
+<li data-layer="app"><span><b>Your code</b></span></li>
+<li data-layer="core"><span><b>TLE92466ED&lt;Port&gt;</b></span></li>
+<li data-layer="bus"><span><b>detail::Transport</b></span></li>
+<li data-layer="port"><span><b>Your port</b></span></li>
+</ol>
+<div class="kb-tour" data-stack="kb-seq-one-call-through-the-layers-1">
+<div class="kb-tour__step" data-layer="app core"><p><strong>Your code</strong> calls <strong>TLE92466ED&lt;Port&gt;</strong>: <code>SetCurrent(Ch0, 400000)</code></p></div>
+<div class="kb-tour__step" data-layer="core bus"><p><strong>TLE92466ED&lt;Port&gt;</strong> and <strong>detail::Transport</strong>: range check, TARGET = 6553</p></div>
+<div class="kb-tour__step" data-layer="core bus"><p><strong>TLE92466ED&lt;Port&gt;</strong> calls <strong>detail::Transport</strong>: <code>Access(write SETPOINT of CH0)</code></p></div>
+<div class="kb-tour__step" data-layer="bus port"><p><strong>detail::Transport</strong> calls <strong>Your port</strong>: <code>Transfer(write frame)</code></p></div>
+<div class="kb-tour__step" data-layer="port bus"><p><strong>Your port</strong> answers <strong>detail::Transport</strong> with <code>reply to the previous anchor</code></p></div>
+<div class="kb-tour__step" data-layer="bus port"><p><strong>detail::Transport</strong> and <strong>Your port</strong>: anchor check: CRC, width, ICVID or FB_STAT</p></div>
+<div class="kb-tour__step" data-layer="bus port"><p><strong>detail::Transport</strong> calls <strong>Your port</strong>: <code>Transfer(anchor read of FB_STAT)</code></p></div>
+<div class="kb-tour__step" data-layer="port bus"><p><strong>Your port</strong> answers <strong>detail::Transport</strong> with <code>reply to the write</code></p></div>
+<div class="kb-tour__step" data-layer="bus port"><p><strong>detail::Transport</strong> and <strong>Your port</strong>: CRC, 16-bit, status 0, R/W echo 1</p></div>
+<div class="kb-tour__step" data-layer="bus core"><p><strong>detail::Transport</strong> answers <strong>TLE92466ED&lt;Port&gt;</strong> with <code>Ok</code></p></div>
+<div class="kb-tour__step" data-layer="core bus"><p><strong>TLE92466ED&lt;Port&gt;</strong> and <strong>detail::Transport</strong>: copy updated after the chip took it</p></div>
+<div class="kb-tour__step" data-layer="core app"><p><strong>TLE92466ED&lt;Port&gt;</strong> answers <strong>Your code</strong> with <code>Result&lt;uint32_t&gt;{399976, Ok}</code></p></div>
+</div>
+</div>
+</details>
+
 <h2 id="the-spi-pipeline">The SPI pipeline<a class="headerlink" href="#the-spi-pipeline" title="Permanent link">&para;</a></h2>
 <p>The chip answers each frame during the next one (section 5.2.1), and a reply carries no address, so the driver
 completes every access inside one call, in two frames: the request, then an <strong>anchor read</strong> whose reply arrives with
@@ -1247,19 +1273,19 @@ a dither clock of 0, section 4.4.2) is <code>NotReady</code>, never a current of
 <tbody>
 <tr>
 <td>The public API</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/9cdcfeb56a889fd8627532911d498c14a9d41d3c/inc/tle92466ed.hpp"><code>inc/tle92466ed.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/5b4dc7c974cae1330f2605ea4f8e61c961356877/inc/tle92466ed.hpp"><code>inc/tle92466ed.hpp</code></a></td>
 </tr>
 <tr>
 <td>How a call is implemented</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/9cdcfeb56a889fd8627532911d498c14a9d41d3c/src/tle92466ed.ipp"><code>src/tle92466ed.ipp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/5b4dc7c974cae1330f2605ea4f8e61c961356877/src/tle92466ed.ipp"><code>src/tle92466ed.ipp</code></a></td>
 </tr>
 <tr>
 <td>Register addresses, bits and the CRC</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/9cdcfeb56a889fd8627532911d498c14a9d41d3c/inc/tle92466ed_registers.hpp"><code>inc/tle92466ed_registers.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/5b4dc7c974cae1330f2605ea4f8e61c961356877/inc/tle92466ed_registers.hpp"><code>inc/tle92466ed_registers.hpp</code></a></td>
 </tr>
 <tr>
 <td>The port contract, the frames and the pipeline</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/9cdcfeb56a889fd8627532911d498c14a9d41d3c/inc/tle92466ed_spi_interface.hpp"><code>inc/tle92466ed_spi_interface.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-tle92466ed/blob/5b4dc7c974cae1330f2605ea4f8e61c961356877/inc/tle92466ed_spi_interface.hpp"><code>inc/tle92466ed_spi_interface.hpp</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -1386,7 +1412,7 @@ a dither clock of 0, section 4.4.2) is <code>NotReady</code>, never a current of
   
       <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
       
-    <script>
+    <script defer src="../assets/kokeb/kb-learn.js"></script><script>
     (function () {
       function fix() {
         var buttons = document.querySelectorAll(".md-version__current");
