@@ -38,6 +38,7 @@ ctest --test-dir build --output-on-failure
 | [`tests/compile_fail/`](../tests/compile_fail/port_without_delay.cpp) | Code that must not compile, each for its `EXPECT:` diagnostic: a port without `DelayUs()`, a `void GpioSet()`, a `GpioRead()` by value, a `DelayUs(uint16_t)`, a hook with a narrowed parameter or without `noexcept`, an invalid `CheckedConfig`, a class that is not a port |
 | [`tests/mock_tle92466ed.hpp`](../tests/mock_tle92466ed.hpp) | The chip model, with its own register map; the line faults are in `mock_tle92466ed_bus.hpp` |
 | [`tests/test_model.cpp`](../tests/test_model.cpp) | The model's register map, reset values, fields, timing and CRC against the driver's, with `static_assert`; the reply widths of every address |
+| [`tests/test_documented.cpp`](../tests/test_documented.cpp) | Documented figures and limits: defaults, range ends, register tables |
 | [`tests/check_version_copy.cmake`](../tests/check_version_copy.cmake) | `_config/Doxyfile` carries the CMake version |
 | [`examples/host/`](../examples/host/README.md) | The host example, built with the test flags and run (`tle92466ed_host_example`) |
 | [`tests/check_install.cmake`](../tests/check_install.cmake) | Installs into a scratch prefix and builds [`tests/install_consumer/`](../tests/install_consumer/CMakeLists.txt) with `find_package(tle92466ed)` |
