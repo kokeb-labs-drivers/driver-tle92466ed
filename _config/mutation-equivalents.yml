@@ -1,0 +1,168 @@
+---
+# Mutants that cannot change what the unit tests observe, each with its reason (ci-tools ru-mutation,
+# `equivalents_file`). An id that no longer matches a mutant fails the run: remove it with the code.
+equivalent:
+  - id: m-5fa35952913b
+    reason: "tle92466ed.hpp:38 lcr-or: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-2957352888c0
+    reason: "tle92466ed.hpp:51 lcr-or: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-255e59cae946
+    reason: "tle92466ed.hpp:61 lcr-or: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-b0fde52a5c8a
+    reason: "tle92466ed.hpp:71 lcr-or: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-d5dba0b87f89
+    reason: "tle92466ed.hpp:386 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-65a36ac28c2c
+    reason: "tle92466ed.hpp:387 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-4cd5810c02fe
+    reason: "tle92466ed.hpp:388 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-9cdc07da512b
+    reason: "tle92466ed.hpp:388 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-b5b6a076598c
+    reason: "tle92466ed.hpp:388 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-d78e1ba1fe29
+    reason: "tle92466ed.hpp:388 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-0ab82319e5d3
+    reason: "tle92466ed.hpp:390 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-82aab399fbef
+    reason: "tle92466ed.hpp:390 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-86c3b0c76562
+    reason: "tle92466ed.hpp:390 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-c77fa45f91d5
+    reason: "tle92466ed.hpp:390 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-eb98c5d8b7c1
+    reason: "tle92466ed.hpp:390 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-36576aeb98fa
+    reason: "tle92466ed.hpp:393 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-a44ad8216bd5
+    reason: "tle92466ed.hpp:393 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-dfdf1e7f232c
+    reason: "tle92466ed.hpp:393 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-1cf7507f04d5
+    reason: "tle92466ed.hpp:396 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-2e0b2b9a3f7a
+    reason: "tle92466ed.hpp:396 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-2fa1265cb26c
+    reason: "tle92466ed.hpp:396 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-8e0fb71d889a
+    reason: "tle92466ed.hpp:396 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-e4afcea70096
+    reason: "tle92466ed.hpp:396 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-885c7e080d4b
+    reason: "tle92466ed.hpp:416 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-755ef57a473b
+    reason: "tle92466ed.hpp:423 lcr-and: edits a static_assert that still holds: no code is generated from it"
+  - id: m-131fe1053548
+    reason: "tle92466ed.hpp:430 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-8415140868c7
+    reason: "tle92466ed_detail.hpp:94 lcr-and: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-0f67a3a5aa55
+    reason: "tle92466ed_detail.hpp:152 const: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-e3e6786be5ba
+    reason: "tle92466ed_detail.hpp:152 ror-gt: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-e64ada46dbf5
+    reason: "tle92466ed_detail.hpp:152 const: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-e803fd34f545
+    reason: "tle92466ed_detail.hpp:152 ror-lt: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-5176f3c927ea
+    reason: "tle92466ed_detail.hpp:179 lcr-and: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-5d42c3383634
+    reason: "tle92466ed_detail.hpp:179 const: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-733ff022c7fe
+    reason: "tle92466ed_detail.hpp:179 ror-gt: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-f55080d5ac2d
+    reason: "tle92466ed_detail.hpp:179 ror-lt: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-fb53e33234d7
+    reason: "tle92466ed_detail.hpp:179 const: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-0ea9a864fd52
+    reason: "tle92466ed_registers.hpp:401 lcr-and: edits a static_assert that still holds: no code is generated from it"
+  - id: m-050301a24206
+    reason: "tle92466ed_registers.hpp:429 aor-add: edits a static_assert that still holds: no code is generated from it"
+  - id: m-981ce04d7f32
+    reason: "tle92466ed_registers.hpp:429 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-459288e42260
+    reason: "tle92466ed_spi_interface.hpp:74 aor-add: edits a static_assert that still holds: no code is generated from it"
+  - id: m-b0723c947498
+    reason: "tle92466ed_spi_interface.hpp:74 ror-gt: edits a static_assert that still holds: no code is generated from it"
+  - id: m-e39842864aa6
+    reason: "tle92466ed_spi_interface.hpp:129 lcr-and: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-77e4a53c8d7d
+    reason: "tle92466ed_spi_interface.hpp:233 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-83d6d54eee70
+    reason: "tle92466ed_spi_interface.hpp:234 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-a1d45b5a5720
+    reason: "tle92466ed_spi_interface.hpp:234 bool-false: edits a static_assert that still holds: no code is generated from it"
+  - id: m-ec99e796ef8a
+    reason: "tle92466ed_spi_interface.hpp:234 bool-false: edits a static_assert that still holds: no code is generated from it"
+  - id: m-970d7d609dc5
+    reason: "tle92466ed_spi_interface.hpp:236 bool-true: edits a static_assert that still holds: no code is generated from it"
+  - id: m-99cc24fc77e7
+    reason: "tle92466ed_spi_interface.hpp:236 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-b342535fabaa
+    reason: "tle92466ed_spi_interface.hpp:236 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-f60193550801
+    reason: "tle92466ed_spi_interface.hpp:236 bool-true: edits a static_assert that still holds: no code is generated from it"
+  - id: m-ba67fb22fdd5
+    reason: "tle92466ed_spi_interface.hpp:237 bool-false: edits a static_assert that still holds: no code is generated from it"
+  - id: m-26474c992654
+    reason: "tle92466ed_spi_interface.hpp:239 bool-false: edits a static_assert that still holds: no code is generated from it"
+  - id: m-93a8556ff535
+    reason: "tle92466ed_spi_interface.hpp:239 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-34a4e6235655
+    reason: "tle92466ed_spi_interface.hpp:240 bool-false: edits a static_assert that still holds: no code is generated from it"
+  - id: m-4687e4ded4ed
+    reason: "tle92466ed_spi_interface.hpp:240 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-7b8240549537
+    reason: "tle92466ed_spi_interface.hpp:240 bool-false: edits a static_assert that still holds: no code is generated from it"
+  - id: m-bd0d734b34d9
+    reason: "tle92466ed_spi_interface.hpp:240 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-cb766dbdcfbb
+    reason: "tle92466ed_spi_interface.hpp:240 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-d8d346732a59
+    reason: "tle92466ed_types.hpp:789 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-e332d0bed38f
+    reason: "tle92466ed_types.hpp:789 lcr-and: edits a static_assert that still holds: no code is generated from it"
+  - id: m-ebab29637c70
+    reason: "tle92466ed_types.hpp:789 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-7d692fcfa84e
+    reason: "tle92466ed_types.hpp:790 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-b6bb7ab204dd
+    reason: "tle92466ed_types.hpp:790 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-ee742bf5243a
+    reason: "tle92466ed_types.hpp:790 lcr-and: edits a static_assert that still holds: no code is generated from it"
+  - id: m-242ae09369fa
+    reason: "tle92466ed_types.hpp:791 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-59b472cea741
+    reason: "tle92466ed_types.hpp:791 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-806f51000644
+    reason: "tle92466ed_types.hpp:791 lcr-and: edits a static_assert that still holds: no code is generated from it"
+  - id: m-83fdead7d829
+    reason: "tle92466ed_types.hpp:792 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-bcf20330087a
+    reason: "tle92466ed_types.hpp:792 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-c7ddb7b35c7a
+    reason: "tle92466ed_types.hpp:792 lcr-and: edits a static_assert that still holds: no code is generated from it"
+  - id: m-498715b60096
+    reason: "tle92466ed_types.hpp:793 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-5fcc4228763d
+    reason: "tle92466ed_types.hpp:793 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-64ef069db0fd
+    reason: "tle92466ed_types.hpp:793 lcr-and: edits a static_assert that still holds: no code is generated from it"
+  - id: m-0729cf8e521c
+    reason: "tle92466ed_types.hpp:794 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-3703c979591c
+    reason: "tle92466ed_types.hpp:794 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-9a027da588fa
+    reason: "tle92466ed_types.hpp:794 lcr-and: edits a static_assert that still holds: no code is generated from it"
+  - id: m-4f30b9a53d23
+    reason: "tle92466ed_types.hpp:796 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-8de56f9bc8f1
+    reason: "tle92466ed_types.hpp:796 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-aa6519e67424
+    reason: "tle92466ed_types.hpp:796 lcr-and: edits a static_assert that still holds: no code is generated from it"
+  - id: m-3f09cfa03039
+    reason: "tle92466ed_types.hpp:806 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-918dfdf3c203
+    reason: "tle92466ed_types.hpp:808 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-fd7c0f8be72e
+    reason: "tle92466ed_types.hpp:809 const: edits a static_assert that still holds: no code is generated from it"
