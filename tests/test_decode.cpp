@@ -164,7 +164,7 @@ TEST_CASE("the feedback words convert with Equations 18 to 22, 30 and 31") {
 
 TEST_CASE("a rejected reply carries no data") {
   constexpr uint32_t kMosi = 0x1234'5678U;
-  for (const uint32_t miso : {0U, 0xFFFF'FFFFU, kMosi}) {
+  for (const uint32_t miso : {uint32_t{0U}, uint32_t{0xFFFFFFFFU}, uint32_t{kMosi}}) {
     const auto r = d::DecodeReply(miso, kMosi, d::Width::Bits16, false);
     CHECK(r.error == Error::NoDevice);
     CHECK_EQ(r.data, 0U);
